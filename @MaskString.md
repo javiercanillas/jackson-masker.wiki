@@ -15,13 +15,18 @@ Examples:
         private String sensitiveString;
         @MaskString(keepLastCharacters = 6)
         private String sensitiveStringKeepLastCharacters;
+        @MaskString(keepInitialCharacters = 1)
+        private String sensitiveStringKeepInitialCharacters;
         @MaskString(keepLastCharacters = 6, maskCharacter = '#')
         private String sensitiveStringKeepLastCharactersWithCustomMask;
+        @MaskString(keepInitialCharacters = 1, keepLastCharacters = 6, maskCharacter = '#')
+        private String sensitiveStringKeepInitialKeepLastCharactersWithCustomMask;
     }
 ```
 
 - `stringValue` content will not be masked at all.
-- `sensitiveString` will be masked using default char `*`, leaving not final characters unmasked.
-- `sensitiveStringKeepLastCharacters` will be masked using default char `*`, but leaving last 6 characters unmasked.
+- `sensitiveString` will be masked using default char `*`, leaving not initial or final characters unmasked.
+- `sensitiveStringKeepInitialCharacters` will be masked using default char `*`, but leaving the first 6 characters unmasked.
 - `sensitiveStringKeepLastCharactersWithCustomMask` will be masked using char `#`, but leaving last 6 characters unmasked.
+- `sensitiveStringKeepInitialKeepLastCharactersWithCustomMask` will masked using char `#`, but leaving first character and last 6 characters unmasked.
 
